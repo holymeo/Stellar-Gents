@@ -1,0 +1,34 @@
+{
+  "id": "holymeoYWlkZW4udm",
+  "contributors": [
+    {
+      "role": "Artist",
+      "userName": "aiden.voss"
+    }
+  ],
+  "caption": "Aiden Voss archive study 1",
+  "time": {
+    "mode": "Known",
+    "year": "2024",
+    "month": "03",
+    "day": "11",
+    "date": "2024-03-11"
+  },
+  "art": "Graphic Design",
+  "tags": [
+    "Poster"
+  ],
+  "webUpload": [
+    "X"
+  ],
+  "files": [
+    {
+      "fileName": "holymeoYWlkZW4udm_01.svg",
+      "originalName": "aiden.voss.svg",
+      "mime": "image/svg+xml",
+      "url": "/assets/archive/i/holymeoYWlkZW4udm_01.svg"
+    }
+  ],
+  "createdAt": "2024-05-12T00:00:00.000Z",
+  "updatedAt": "2026-05-07T16:18:08.705Z"
+}

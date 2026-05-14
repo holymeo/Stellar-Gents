@@ -1,0 +1,31 @@
+{
+  "userName": "aiden.voss",
+  "displayName": "Aiden Voss",
+  "bio": "Digital artist and visual storyteller crafting bold, cinematic worlds.",
+  "appearance": "Curly dark hair, athletic build",
+  "birthdate": "1996-06-14",
+  "country": "BR",
+  "locationDetail": "Brazil",
+  "categories": [
+    "Cinematic",
+    "Minimal"
+  ],
+  "art": [
+    "Real Life",
+    "Game",
+    "Graphic Design"
+  ],
+  "webLinks": [
+    {
+      "platform": "X",
+      "url": "https://x.com/aiden.voss"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/aidenvoss"
+    }
+  ],
+  "avatarImageId": "holymeoYWlkZW4udm",
+  "createdAt": "2024-05-03T00:00:00.000Z",
+  "updatedAt": "2026-05-07T14:09:53.638Z"
+}

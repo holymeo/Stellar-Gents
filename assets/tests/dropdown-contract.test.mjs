@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const appSource = readFileSync(new URL('../js/app.js', import.meta.url), 'utf8');
+const stylesSource = readFileSync(new URL('../css/styles.css', import.meta.url), 'utf8');
+const packageSource = readFileSync(new URL('../package.json', import.meta.url), 'utf8');
+
+assert.match(appSource, /function appSelectControl\(/, 'all app dropdowns should render through one app select helper');
+assert.match(appSource, /function positionOpenDropdownMenu\(/, 'open dropdown lists must be positioned against the viewport');
+assert.match(appSource, /function dropdownColumnCount\(/, 'large dropdown lists should use adaptive columns instead of one long scroller');
+assert.match(appSource, /function dropdownRowCount\(/, 'column dropdowns should fill options vertically before moving to the next column');
+assert.match(appSource, /function bindAppSelectControls\(/, 'custom dropdown selections must bind through one control path');
+assert.match(appSource, /function setDropdownActiveOption\(/, 'dropdown option active state should be updated through one shared helper');
+assert.match(appSource, /function handleAppSelectOptionClick[\s\S]*setDropdownActiveOption\(menu, button, '\[data-app-select-value\]'\)/, 'app-select dropdowns should update the active option before closing');
+assert.match(appSource, /function bindDateSelectControls[\s\S]*setDropdownActiveOption\(select, button, '\[data-date-value\]'\)/, 'date dropdowns should update the active option before closing');
+assert.match(appSource, /function dropdownSearchInput\(/, 'dropdown menus with options should render a shared search input');
+assert.match(appSource, /function bindDropdownSearchControls\(/, 'dropdown search inputs should bind through one shared control path');
+assert.match(appSource, /function filterDropdownOptions\(/, 'dropdown search should filter dropdown-option buttons by their visible labels');
+assert.doesNotMatch(appSource, /Tháng (Một|Hai|Ba|Tư|Năm|Sáu|Bảy|Tám|Chín|Mười)/, 'month dropdown options should render numeric labels instead of Vietnamese month names');
+assert.match(appSource, /function handleDocumentClick[\s\S]*closest\('\[data-dropdown-list\]'\)/, 'clicking inside a body-mounted dropdown list search field should not close the menu');
+assert.match(appSource, /document\.body\.appendChild\(dropdownLayer\)/, 'dropdown overlay layer should live at body level');
+
+assert.doesNotMatch(appSource, /<select class="select"/, 'native select controls should not render inconsistent OS dropdowns');
+assert.doesNotMatch(appSource, /filter-choice-list filter-dropdown-menu">\s*\$\{options\.map\(\(row\) => `<button type="button" class="chip"/, 'filter dropdown choices must not render as chips');
+assert.match(appSource, /function filterPickerRow\([^)]*\) \{\s*if \(field === 'time'\) return timeFilterPickerRow/, 'Time filter should stay a plain selected-option dropdown, not an outside active chip list');
+assert.match(appSource, /function renderImageFilters[\s\S]*\$\{chipRow\('Time', kind, 'time', TIME_FILTER_OPTIONS, filters\.time\)\}[\s\S]*\$\{renderTimeFilterRows\(filters, kind\)\}/, 'date controls for Specific Time and Time Range should render as separate filter rows after the Time mode row');
+assert.match(appSource, /function filterPickerRow[\s\S]*filter-choice-list filter-dropdown-menu dropdown-menu[\s\S]*dropdownSearchInput\(\)/, 'filter dropdown menus should include an option search input');
+assert.match(appSource, /function timeFilterPickerRow[\s\S]*filter-picker-body[\s\S]*data-dropdown-label[\s\S]*dropdown-option \$\{row === selectedValue \? 'active' : ''\}/, 'Time dropdown should stay inside the filter picker body and keep the selected option visible');
+assert.match(appSource, /function timeFilterPickerRow[\s\S]*filter-choice-list filter-dropdown-menu dropdown-menu[\s\S]*dropdownSearchInput\(\)/, 'time dropdown menu should include an option search input');
+assert.doesNotMatch(appSource, /function timeFilterPickerRow[\s\S]*renderTimeFilterRows|function timeFilterPickerRow[\s\S]*renderTimeControls/, 'Specific Time and Time Range controls must not be bundled inside the Time mode filter row');
+assert.match(appSource, /function renderTimeFilterRows[\s\S]*filters\.time === 'Specific Time'[\s\S]*filterTimeControlRow\('Specific Time'[\s\S]*filters\.time === 'Time Range'[\s\S]*filterTimeControlRow\('Time Range'/, 'Specific Time and Time Range should render through dedicated filter-picker rows');
+assert.match(appSource, /function filterTimeControlRow[\s\S]*<div class="chip-row filter-picker-row time-filter-control-row">[\s\S]*<div class="filter-picker-body">/, 'date-control rows should use the same filter-picker-row structure as other filter controls');
+assert.match(appSource, /function renderTimeFilterRows[\s\S]*<div class="time-range-grid">/, 'Time Range should keep its date controls inside a time-range-grid in its own filter row');
+assert.doesNotMatch(appSource, /function renderImageFilters[\s\S]*\$\{renderTimeControls\(filters, kind\)\}/, 'image filters should not append separate Time controls outside the Time filter picker body');
+assert.match(appSource, /function filterPickerRow[\s\S]*filter-active-chip-list[\s\S]*activeFilterChip[\s\S]*app-select filter-chip-picker[\s\S]*class="select app-select-summary"/, 'filter dropdowns should keep active selections as removable chips outside the menu');
+assert.match(appSource, /function filterPickerRow[\s\S]*const menuOptions = options\.filter[\s\S]*!activeValues\.includes\(row\)[\s\S]*menuOptions\.map/, 'active filter values should be removed from the dropdown menu until their chip is removed');
+assert.match(appSource, /function activeFilterChip[\s\S]*field === 'webUpload'[\s\S]*profileWebLinkIcon\(value\)[\s\S]*filter-chip-icon-only/, 'Web Upload and Web Link active filter chips should render mapped platform icons instead of text labels');
+assert.match(appSource, /function handleChipClick[\s\S]*filter-remove-chip[\s\S]*defaultSingleFilterValue/, 'removing a single-value filter chip should reset it instead of re-selecting it');
+assert.match(appSource, /function renderProfileFrame[\s\S]*appSelectControl\(\{[\s\S]*data-sort/, 'Sort By should use the shared app select control');
+assert.match(appSource, /function perPageControl[\s\S]*appSelectControl\(\{[\s\S]*data-per-page/, 'Per Page should use the shared app select control');
+assert.match(appSource, /function openProfileForm[\s\S]*appSelectControl\(\{[\s\S]*name:\s*'country'/, 'New Profile country should use the shared app select control');
+assert.match(appSource, /const selectedProfileCountry = profile\?\.country[\s\S]*: profileCountryOptions\[0\]/, 'New Profile country dropdown should default to the first real country, not hidden All');
+assert.match(appSource, /icon\('caretDown', 'icon dropdown-caret'\)/, 'app dropdowns should use the mapped icon-caret-down SVG icon');
+assert.match(appSource, /function dateSelectHtml[\s\S]*date-select-menu dropdown-menu[\s\S]*dropdownSearchInput\(\)/, 'date dropdown menus should include an option search input');
+assert.match(appSource, /function appSelectControl[\s\S]*class="dropdown-menu[\s\S]*dropdownSearchInput\(\)/, 'shared app select dropdown menus should include an option search input');
+assert.match(appSource, /function bindWorkspace\(\)[\s\S]*bindDropdownSearchControls\(document\)/, 'workspace render should bind dropdown search inputs after dropdown menus are created');
+
+assert.match(stylesSource, /\.dropdown-layer\s*\{[\s\S]*position:\s*fixed[\s\S]*inset:\s*0[\s\S]*z-index:\s*9999[\s\S]*pointer-events:\s*none/, 'dropdown layer must sit above app panels without blocking the page');
+assert.match(stylesSource, /\.dropdown-menu\s*\{[\s\S]*position:\s*fixed[\s\S]*grid-template-columns:\s*repeat\(var\(--dropdown-columns[\s\S]*grid-template-rows:\s*auto repeat\(var\(--dropdown-rows[\s\S]*grid-auto-flow:\s*column/, 'dropdown list should be fixed and fill options vertically by column');
+assert.match(stylesSource, /\.dropdown-option\s*\{[\s\S]*background:\s*transparent[\s\S]*text-align:\s*left/, 'dropdown options should share a plain option style, not chip style');
+assert.match(stylesSource, /\.dropdown-option\s*\{[\s\S]*white-space:\s*normal[\s\S]*overflow-wrap:\s*anywhere/, 'long country names should wrap instead of overlapping adjacent columns');
+assert.match(stylesSource, /\.dropdown-search-row\s*\{[\s\S]*grid-column:\s*1 \/ -1[\s\S]*position:\s*sticky/, 'dropdown search should stay at the top of multi-column dropdown menus');
+assert.match(stylesSource, /\.dropdown-option\[hidden\]\s*\{[\s\S]*display:\s*none/, 'filtered dropdown options should be removed from layout when hidden');
+assert.match(stylesSource, /details\[data-dropdown-menu\]\s*>\s*summary\s*\{[\s\S]*list-style:\s*none/, 'all app dropdown summaries should suppress the native disclosure marker');
+assert.match(stylesSource, /details\[data-dropdown-menu\]\s*>\s*summary::marker\s*\{[\s\S]*content:\s*""/, 'all app dropdown summaries should remove the standards-native marker glyph');
+assert.match(stylesSource, /details\[data-dropdown-menu\]\s*>\s*summary::-webkit-details-marker\s*\{[\s\S]*display:\s*none/, 'all app dropdown summaries should remove the WebKit-native marker glyph');
+assert.match(stylesSource, /\.app-select-summary\s*\{[\s\S]*display:\s*flex[\s\S]*justify-content:\s*space-between/, 'all dropdown triggers should share the same select summary layout');
+assert.match(stylesSource, /\.filter-picker-body\s*\{[\s\S]*display:\s*grid/, 'filter active chips should live outside the dropdown trigger and menu');
+assert.match(stylesSource, /\.filter-picker-row \.app-select,\s*\.filter-picker-row \.app-select-summary\s*\{[\s\S]*min-width:\s*0[\s\S]*width:\s*100%/, 'filter app selects should shrink inside the filter picker body instead of overflowing');
+assert.match(stylesSource, /\.filter-picker-row \.app-select-summary>span\s*\{[\s\S]*text-overflow:\s*ellipsis/, 'long filter dropdown labels should not force the summary outside the panel');
+assert.match(stylesSource, /\.filter-picker-row \.filter-picker-body > \.field\.full,\s*\.filter-picker-row \.filter-picker-body > \.time-range-grid\s*\{[\s\S]*width:\s*100%[\s\S]*min-width:\s*0/, 'Specific Time and Time Range blocks should fill their own filter picker body');
+assert.match(stylesSource, /\.filter-picker-row \.time-range-grid > \.field\.full,\s*\.filter-picker-row \.time-select-grid\s*\{[\s\S]*width:\s*100%[\s\S]*min-width:\s*0/, 'nested Time Range fields and date grids should fill their filter row container');
+assert.match(stylesSource, /\.filter-picker-row \.time-select-grid\s*\{[\s\S]*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/, 'Specific Time and Time Range date selects should divide the available row width without overflow');
+assert.match(stylesSource, /\.filter-chip-icon-only\s*\{[\s\S]*min-width:\s*35px[\s\S]*\.filter-chip-icon\s*\{[\s\S]*height:\s*16px/, 'web link active chips should be icon-sized chips');
+assert.match(stylesSource, /\.dropdown-menu-dense\s*\{[\s\S]*gap:\s*2px[\s\S]*padding:\s*8px/, 'large dropdowns should keep a dense menu shell to stay inside the viewport');
+assert.doesNotMatch(stylesSource, /\.filter-dropdown-menu\s*>\s*\.chip/, 'dropdown list options should not depend on chip styling');
+assert.doesNotMatch(stylesSource, /linear-gradient\(45deg,\s*transparent 50%,\s*currentColor 50%\)/, 'app selects should not keep the old CSS-drawn caret');
+assert.doesNotMatch(stylesSource, /linear-gradient\(135deg,\s*currentColor 50%,\s*transparent 50%\)/, 'app selects should use only the mapped icon-caret-down caret');
+
+assert.match(packageSource, /node tests\/dropdown-contract\.test\.mjs/, 'dropdown contract must run in npm check/test scripts');
+
+console.log('dropdown contracts passed');

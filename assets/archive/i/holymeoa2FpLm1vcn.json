@@ -1,0 +1,32 @@
+{
+  "id": "holymeoa2FpLm1vcn",
+  "contributors": [
+    {
+      "role": "Artist",
+      "userName": "kai.morrison"
+    }
+  ],
+  "caption": "Kai Morrison archive study 3",
+  "time": {
+    "mode": "Specific Time",
+    "date": "2024-05-10"
+  },
+  "art": "Graphic Design",
+  "tags": [
+    "Minimal"
+  ],
+  "webUpload": [
+    "X",
+    "Instagram"
+  ],
+  "files": [
+    {
+      "fileName": "holymeoa2FpLm1vcn_01.svg",
+      "originalName": "kai.morrison.svg",
+      "mime": "image/svg+xml",
+      "url": "/assets/archive/i/holymeoa2FpLm1vcn_01.svg"
+    }
+  ],
+  "createdAt": "2024-05-10T00:00:00.000Z",
+  "updatedAt": "2024-05-10T00:00:00.000Z"
+}

@@ -1,0 +1,31 @@
+{
+  "userName": "ethan.blake",
+  "displayName": "Ethan Blake",
+  "bio": "Independent creator with athletic portrait and street editorial projects.",
+  "appearance": "Sharp jawline, lean athletic build",
+  "birthdate": "1999-04-21",
+  "country": "GB",
+  "locationDetail": "United Kingdom",
+  "categories": [
+    "Cinematic",
+    "Minimal",
+    "Editorial"
+  ],
+  "art": [
+    "Homoerotic Art",
+    "Real Life"
+  ],
+  "webLinks": [
+    {
+      "platform": "X",
+      "url": "https://x.com/ethan.blake"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/ethanblake"
+    }
+  ],
+  "avatarImageId": "holymeoZXRoYW4uYm",
+  "createdAt": "2024-05-06T00:00:00.000Z",
+  "updatedAt": "2024-05-09T00:00:00.000Z"
+}

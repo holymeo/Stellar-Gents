@@ -1,0 +1,30 @@
+{
+  "userName": "ren.ito",
+  "displayName": "Ren Ito",
+  "bio": "Concept artist mixing graphic marks, neon shadows, and future-form portraiture.",
+  "appearance": "Curly dark hair, athletic build",
+  "birthdate": "1998-12-03",
+  "country": "JP",
+  "locationDetail": "Japan",
+  "categories": [
+    "Cinematic",
+    "Minimal"
+  ],
+  "art": [
+    "Graphic Design",
+    "Game"
+  ],
+  "webLinks": [
+    {
+      "platform": "X",
+      "url": "https://x.com/ren.ito"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/renito"
+    }
+  ],
+  "avatarImageId": "holymeocmVuLml0bw",
+  "createdAt": "2024-05-07T00:00:00.000Z",
+  "updatedAt": "2024-05-08T00:00:00.000Z"
+}

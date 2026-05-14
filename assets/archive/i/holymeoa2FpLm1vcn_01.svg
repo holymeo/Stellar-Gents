@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Kai Morrison">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070707"/>
+      <stop offset="0.55" stop-color="#181818"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="48%" cy="34%" r="42%">
+      <stop offset="0" stop-color="#ffe27c" stop-opacity="0.58"/>
+      <stop offset="0.54" stop-color="#ffe27c" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffe27c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain"><feTurbulence baseFrequency="0.75" numOctaves="2" seed="6"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.08"/></feComponentTransfer></filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" filter="url(#grain)"/>
+  <circle cx="440" cy="410" r="305" fill="url(#halo)" stroke="#ffe27c" stroke-opacity="0.55" stroke-width="3"/>
+  <path d="M320 360c20-115 148-176 261-92 68 50 68 137 27 207-36 61-40 102-4 170 31 59 71 142 81 230H244c13-97 57-166 90-224 36-64 21-106-2-166-15-39-20-80-12-125z" fill="#111" stroke="#2d2d2d" stroke-width="8"/>
+  <path d="M316 370c44-123 205-160 294-42-67 10-94 39-116 96-37-34-91-54-178-54z" fill="#080808"/>
+  <path d="M280 640c118-15 251-9 388 28" stroke="#ef4444" stroke-width="36" stroke-linecap="round" opacity="0.82"/>
+  <path d="M252 612c132 38 284 51 456 41" stroke="#ef4444" stroke-width="9" opacity="0.9"/>
+  <text x="450" y="1040" text-anchor="middle" font-family="Arial, sans-serif" font-size="86" fill="#eeeeee" font-weight="700">KM</text>
+  <text x="450" y="1116" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#ffe27c">Kai Morrison</text>
+</svg>

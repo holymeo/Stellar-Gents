@@ -1,0 +1,31 @@
+{
+  "userName": "mason.cole",
+  "displayName": "Mason Cole",
+  "bio": "Archive contributor focused on minimal black-and-white profile studies.",
+  "appearance": "Sharp jawline, lean athletic build",
+  "birthdate": "1997-08-27",
+  "country": "DE",
+  "locationDetail": "Germany",
+  "categories": [
+    "Cinematic",
+    "Minimal",
+    "Editorial"
+  ],
+  "art": [
+    "Graphic Design",
+    "Statue - Sculpture"
+  ],
+  "webLinks": [
+    {
+      "platform": "X",
+      "url": "https://x.com/mason.cole"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/masoncole"
+    }
+  ],
+  "avatarImageId": "holymeobWFzb24uY2",
+  "createdAt": "2024-05-08T00:00:00.000Z",
+  "updatedAt": "2024-05-07T00:00:00.000Z"
+}

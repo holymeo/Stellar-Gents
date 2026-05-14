@@ -1,0 +1,30 @@
+{
+  "userName": "luca.romano",
+  "displayName": "Luca Romano",
+  "bio": "Studio photographer building sculptural masculine compositions.",
+  "appearance": "Curly dark hair, athletic build",
+  "birthdate": "1997-10-19",
+  "country": "IT",
+  "locationDetail": "Italy",
+  "categories": [
+    "Cinematic",
+    "Minimal"
+  ],
+  "art": [
+    "Real Life",
+    "Statue - Sculpture"
+  ],
+  "webLinks": [
+    {
+      "platform": "X",
+      "url": "https://x.com/luca.romano"
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/lucaromano"
+    }
+  ],
+  "avatarImageId": "holymeobHVjYS5yb2",
+  "createdAt": "2024-05-05T00:00:00.000Z",
+  "updatedAt": "2024-05-10T00:00:00.000Z"
+}

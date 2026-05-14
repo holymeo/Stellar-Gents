@@ -1,0 +1,14 @@
+{
+  "name": "stellar-gents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node tests/routing-session.test.mjs && node tests/filter-record-rename.test.mjs && node tests/profile-identities.test.mjs && node tests/showcase-dropdown-stability.test.mjs && node tests/panel-header-bg.test.mjs && node tests/search-input-stability.test.mjs && node tests/modal-scrollbar.test.mjs && node tests/modal-showcase-border.test.mjs && node tests/icon-source-contract.test.mjs && node tests/dropdown-contract.test.mjs && node tests/ui-contract.test.mjs",
+    "check": "node --check server/server.mjs && node --check server/settings-state.mjs && node --check js/app.js && node --check js/core/api.js && node --check js/core/countries.js && node --check js/core/filter-settings.js && node --check js/core/icons.js && node --check js/core/profile-identities.js && node --check js/core/routing.js && node --check js/core/session-storage.js && node --check js/core/utils.js && node --check tests/routing-session.test.mjs && node --check tests/filter-record-rename.test.mjs && node --check tests/profile-identities.test.mjs && node --check tests/showcase-dropdown-stability.test.mjs && node --check tests/panel-header-bg.test.mjs && node --check tests/search-input-stability.test.mjs && node --check tests/modal-scrollbar.test.mjs && node --check tests/modal-showcase-border.test.mjs && node --check tests/icon-source-contract.test.mjs && node --check tests/dropdown-contract.test.mjs && node --check tests/ui-contract.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "holymeobWFzb24uY2",
+  "contributors": [
+    {
+      "role": "Artist",
+      "userName": "mason.cole"
+    }
+  ],
+  "caption": "Mason Cole archive study 5",
+  "time": {
+    "mode": "Specific Time",
+    "date": "2024-05-08"
+  },
+  "art": "Statue - Sculpture",
+  "tags": [
+    "Toy"
+  ],
+  "webUpload": [
+    "X",
+    "Instagram"
+  ],
+  "files": [
+    {
+      "fileName": "holymeobWFzb24uY2_01.svg",
+      "originalName": "mason.cole.svg",
+      "mime": "image/svg+xml",
+      "url": "/assets/archive/i/holymeobWFzb24uY2_01.svg"
+    }
+  ],
+  "createdAt": "2024-05-08T00:00:00.000Z",
+  "updatedAt": "2024-05-08T00:00:00.000Z"
+}
